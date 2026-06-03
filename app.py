@@ -4,7 +4,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
 import streamlit as st
 import plotly.express as px
+from database import get_engine
+from generate_data import seed_database
 from metrics import load_orders, mom_revenue, churn_rate, cohort_retention, ltv
+
+# Create data folder if it doesn't exist
+os.makedirs("data", exist_ok=True)
+
+# Seed the database if it doesn't exist
+db_path = os.path.join(os.path.dirname(__file__), "data", "sales.db")
+if not os.path.exists(db_path):
+    seed_database()
 
 st.set_page_config(page_title="Sales Dashboard", layout="wide")
 st.title("Sales Analytics Dashboard")
